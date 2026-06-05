@@ -1,0 +1,86 @@
+<div>
+
+  <!-- ── Package Grid ───────────────────────────────────── -->
+  <section class="pkg-grid-section">
+
+    <div class="pkg-grid">
+
+      <div
+        class="pkg-card"
+        *ngFor="let pkg of paginatedPackages"
+        (click)="onPackageClick(pkg)">
+
+        <!-- Package image -->
+        <div class="pkg-card__img-wrap">
+          <img
+            [src]="pkg.packageimage
+                     ? 'data:image/jpeg;base64,' + pkg.packageimage
+                     : 'assets/images/health-packages.jpg'"
+            [alt]="pkg.packagename"
+            class="pkg-card__img" />
+        </div>
+
+        <!-- Card body -->
+        <div class="pkg-card__body">
+
+          <p class="pkg-card__name">{{ pkg.packagename }}</p>
+
+          <button
+            class="pkg-card__cart-btn"
+            (click)="addToCart($event, pkg)">
+            Add to Cart
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ── Pagination ─────────────────────────────────────── -->
+  <!-- <div class="pg-bar"> -->
+    <div class="pg-bar" *ngIf="totalPages > 1">
+    <!-- PREV -->
+    <button
+      class="pg-btn"
+      [class.pg-disabled]="currentPageIndex === 1"
+      (click)="goToPage(currentPageIndex - 1)"
+      [disabled]="currentPageIndex === 1">
+      &#8592;
+    </button>
+
+    <!-- PAGE NUMBERS -->
+    <ng-container *ngFor="let page of pageNumbers">
+
+      <span
+        *ngIf="page === 1 || page === totalPages ||
+               (page >= currentPageIndex - 1 && page <= currentPageIndex + 1)"
+        class="pg-btn"
+        [class.pg-active]="page === currentPageIndex"
+        (click)="goToPage(page)">
+        {{ page }}
+      </span>
+
+      <span
+        *ngIf="(page === currentPageIndex - 2 && page > 1) ||
+               (page === currentPageIndex + 2 && page < totalPages)"
+        class="pg-ellipsis">
+        &hellip;
+      </span>
+
+    </ng-container>
+
+    <!-- NEXT -->
+    <button
+      class="pg-btn"
+      [class.pg-disabled]="currentPageIndex === totalPages"
+      (click)="goToPage(currentPageIndex + 1)"
+      [disabled]="currentPageIndex === totalPages">
+      &#8594;
+    </button>
+
+  </div>
+
+</div>

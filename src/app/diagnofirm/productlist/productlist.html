@@ -1,0 +1,191 @@
+<!-- PRODUCT LIST -->
+<div class="andrology-wrapper" *ngIf="currentPage === 'list'">
+
+  <!-- ================= BANNER ================= -->
+  <header class="andrology-banner">
+
+    <div class="andrology-banner__icon-box">
+
+      <img
+        [src]="'data:image/png;base64,' + subcategory?.subcategoryimage"
+        [alt]="subcategory?.subcategoryimagename"
+        class="organ-section__image" />
+
+    </div>
+
+    <div class="andrology-banner__content">
+
+      <h2>{{ subcategory.subcategoryname }}</h2>
+
+      <p>{{ subcategory.subcategorydescription }}</p>
+
+    </div>
+
+  </header>
+
+  <!-- ================= TEST COUNT ================= -->
+  <p class="andrology-test-count">
+    Tests : {{ subcategory.productcount }}
+  </p>
+
+  <!-- ================= PRODUCT GRID ================= -->
+  <div class="andrology-test-grid">
+
+    <div class="andrology-test-card" *ngFor="let product of paginatedProducts">
+
+      <div class="andrology-test-card__header">
+
+        <h3 class="andrology-test-card__title">
+          {{ product.productheadname }}
+        </h3>
+
+        <p class="andrology-test-card__price">
+          ₹{{ product.productprice }}
+        </p>
+
+      </div>
+
+      <div class="andrology-test-card__btns">
+
+        <button
+          *ngIf="product.productgroup"
+          class="andrology-btn--red"
+          (click)="openQuickView(product)">
+          Quick View
+        </button>
+
+        <button
+          class="andrology-btn--green-outline"
+          (click)="openCart(product)">
+          Add To Cart
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= PAGINATION ================= -->
+  <div class="pg-bar" *ngIf="totalPages > 1">
+
+    <!-- PREV -->
+    <button
+      class="pg-btn"
+      [class.pg-disabled]="currentPageIndex === 1"
+      (click)="goToPage(currentPageIndex - 1)"
+      [disabled]="currentPageIndex === 1">
+      &#8592;
+    </button>
+
+    <!-- PAGE NUMBERS -->
+    <ng-container *ngFor="let page of pageNumbers">
+
+      <span
+        *ngIf="page === 1 || page === totalPages ||
+               (page >= currentPageIndex - 1 && page <= currentPageIndex + 1)"
+        class="pg-btn"
+        [class.pg-active]="page === currentPageIndex"
+        (click)="goToPage(page)">
+        {{ page }}
+      </span>
+
+      <span
+        *ngIf="(page === currentPageIndex - 2 && page > 1) ||
+               (page === currentPageIndex + 2 && page < totalPages)"
+        class="pg-ellipsis">
+        &hellip;
+      </span>
+
+    </ng-container>
+
+    <!-- NEXT -->
+    <button
+      class="pg-btn"
+      [class.pg-disabled]="currentPageIndex === totalPages"
+      (click)="goToPage(currentPageIndex + 1)"
+      [disabled]="currentPageIndex === totalPages">
+      &#8594;
+    </button>
+
+  </div>
+
+  <div>
+    <!-- <p>{{ subcategory.subcat_ord }}</p> -->
+    <div [innerHTML]="subcategory.subcat_ord"></div>
+  </div>
+
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section class="faq-section">
+    
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-outer">
+      <div class="faq-row">
+        <div class="faq-column">
+
+          <div
+            class="faq-item"
+            *ngFor="let item of faqs"
+            (click)="toggle(item)">
+
+            <div class="faq-item-header">
+
+              <span class="faq-item-question">{{ item.faqquestion }}</span>
+
+              <!-- Chevron Down -->
+              <svg
+                *ngIf="!item.open"
+                class="faq-item-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20" height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+
+              <!-- Chevron Up -->
+              <svg
+                *ngIf="item.open"
+                class="faq-item-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20" height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+
+            </div>
+
+            <div
+              class="faq-item-answer"
+              *ngIf="item.open"
+              [innerHTML]="item.faqanswer">
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ================= QUICK VIEW ================= -->
+<app-quickview
+  *ngIf="currentPage === 'quickview'"
+  [product]="selectedProduct"
+  (back)="goBackToList()"
+  (cartEvent)="openCart($event)">
+</app-quickview>

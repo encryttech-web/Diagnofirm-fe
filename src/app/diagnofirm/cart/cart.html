@@ -1,0 +1,164 @@
+<!-- ========================================= -->
+<!-- CART PAGE -->
+<!-- ========================================= -->
+
+<div
+  class="cart-container"
+  *ngIf="currentPage === 'cart'">
+
+  <!-- CART TABLE -->
+
+  <div class="cart-table">
+
+    <div class="table-header">
+
+      <div></div>
+
+      <div class="h-product">
+        Product
+      </div>
+
+      <div class="h-price">
+        Price
+      </div>
+
+      <div class="h-qty">
+        Quantity
+      </div>
+
+      <div class="h-subtotal">
+        Subtotal
+      </div>
+
+    </div>
+
+    <!-- ROWS -->
+
+    <div
+      class="cart-row"
+      *ngFor="let item of cartItems; let i = index">
+
+      <!-- REMOVE -->
+
+      <button
+        class="remove-btn"
+        (click)="removeItem1(item, i)">
+
+        ✕
+
+      </button>
+
+      <!-- PRODUCT -->
+
+      <div class="product-cell">
+
+        <span class="product-name">
+
+          {{ item.cart_desc }}
+
+        </span>
+
+      </div>
+
+      <!-- PRICE -->
+
+      <div class="price">
+
+        ₹{{ item.price }}
+
+      </div>
+
+      <!-- QTY -->
+
+      <div class="qty-wrapper">
+
+        <div class="qty-control">
+
+          <button
+            class="qty-btn"
+            (click)="decreaseQty(item)">
+
+            −
+
+          </button>
+
+          <input
+            class="qty-input"
+            type="number"
+            [(ngModel)]="item.cart_qty"
+            min="1"
+            (ngModelChange)="calculateTotals()">
+
+          <button
+            class="qty-btn"
+            (click)="increaseQty(item)">
+
+            +
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- SUBTOTAL -->
+
+      <div class="subtotal">
+
+        ₹{{ item.prod_total }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TOTALS -->
+
+  <div class="cart-totals">
+
+    <div class="totals-heading">
+
+      Cart totals
+
+    </div>
+
+    <div class="totals-row">
+
+      <span>Subtotal</span>
+
+      <span>₹{{ total }}</span>
+
+    </div>
+
+    <div class="totals-row">
+
+      <span>Total</span>
+
+      <span>₹{{ total }}</span>
+
+    </div>
+
+    <!-- CHECKOUT -->
+
+    <button
+      class="checkout-btn"
+      (click)="checkout()">
+
+      Proceed to checkout
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- CHECKOUT PAGE -->
+<!-- ========================================= -->
+
+<app-checkout
+  *ngIf="currentPage === 'checkout'"
+  [product]="selectedProduct">
+
+</app-checkout>

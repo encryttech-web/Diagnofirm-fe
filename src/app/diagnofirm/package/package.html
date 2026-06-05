@@ -1,0 +1,27 @@
+<!-- ===================================== -->
+<!-- PACKAGE GRID -->
+<!-- ===================================== -->
+
+<ng-container *ngIf="showPackageList">
+
+  <app-package-list
+    [packages]="packages"
+    (packageSelected)="onPackageSelected($event)"
+    (addedToCart)="onAddToCart($event)">
+  </app-package-list>
+
+</ng-container>
+
+
+<!-- ===================================== -->
+<!-- PACKAGE DETAIL -->
+<!-- ===================================== -->
+
+<ng-container *ngIf="packageDetailView">
+
+  <app-package-detail
+    [packageData]="selectedPackage"
+    (backClicked)="backToPackages()">
+  </app-package-detail>
+
+</ng-container>

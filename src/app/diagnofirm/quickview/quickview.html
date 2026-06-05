@@ -1,0 +1,125 @@
+<!-- OVERLAY -->
+<div class="quickview-overlay">
+
+  <!-- MODAL -->
+  <div class="quickview-modal">
+
+    <!-- CLOSE BUTTON -->
+    <button
+      class="close-btn"
+      (click)="goBack()">
+
+      ×
+
+    </button>
+
+    <!-- LEFT SIDE -->
+    <div class="quickview-left">
+
+      <div class="image-box">
+
+        <img
+          *ngIf="product?.productimage"
+          [src]="'data:image/png;base64,' + product.productimage"
+          alt="product" />
+
+        <img
+          *ngIf="!product?.productimage"
+          src="assets/images/no-image.png"
+          alt="product" />
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="quickview-right">
+
+      <!-- PRODUCT TITLE -->
+      <h1 class="product-title">
+
+        {{ product?.productheadname }}
+
+      </h1>
+
+      <!-- PRICE -->
+      <h2 class="product-price">
+
+        P{{ product?.productprice }}
+
+      </h2>
+
+      <!-- DESCRIPTION -->
+      <!-- <p class="product-description">
+
+        {{ product?.productgroup }}
+
+      </p> -->
+
+      <p class="product-description"
+   [innerHTML]="product?.productdescription">
+</p>
+
+      <!-- TEST LIST -->
+      <!-- <div class="feature-section">
+
+        <h3>Included Tests</h3>
+
+        <ul>
+
+          <li>House Dust Mite</li>
+          <li>Cat</li>
+          <li>Dog</li>
+          <li>Bermuda Grass</li>
+          <li>Food Allergy</li>
+
+        </ul>
+
+      </div> -->
+
+      <!-- QUANTITY + ADD TO CART -->
+      <div class="cart-action-row">
+
+        <!-- QUANTITY -->
+        <div class="qty-box">
+
+          <button
+            class="qty-btn"
+            (click)="decreaseQty()">
+
+            −
+
+          </button>
+
+          <span class="qty-value">
+
+            {{ quantity }}
+
+          </span>
+
+          <button
+            class="qty-btn"
+            (click)="increaseQty()">
+
+            +
+
+          </button>
+
+        </div>
+
+        <!-- ADD TO CART -->
+        <button
+          class="add-cart-btn"
+          (click)="addToCart()">
+
+          Add To Cart
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

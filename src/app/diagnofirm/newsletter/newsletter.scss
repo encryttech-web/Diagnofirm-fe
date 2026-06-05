@@ -1,0 +1,314 @@
+// ─── Variables ───────────────────────────────────────────────────────────────
+$green:        #2e7d32;
+$green-light:  #43a047;
+$green-pale:   #e8f5e9;
+$text:         #1a1a1a;
+$text-muted:   #6b7280;
+$border:       #e5e7eb;
+$radius:       12px;
+$shadow:       0 2px 12px rgba(0,0,0,.08);
+
+// ─── Wrapper ─────────────────────────────────────────────────────────────────
+.archives-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+// ─── Breadcrumb ───────────────────────────────────────────────────────────────
+.breadcrumb {
+  font-size: 13px;
+  color: $text-muted;
+      margin: 25px 0 0 4.4%;
+  // margin-bottom: 20px;
+  // margin-left: 4%;
+  .sep { margin: 0 6px; }
+}
+
+// ─── Header ──────────────────────────────────────────────────────────────────
+.archives-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.archives-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: $text;
+  margin: 0;
+}
+
+// ─── Year Tabs ───────────────────────────────────────────────────────────────
+.year-tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.year-nav {
+  background: none;
+  border: 1px solid $border;
+  border-radius: 6px;
+  width: 30px; height: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  color: $text-muted;
+  display: flex; align-items: center; justify-content: center;
+  &:hover { background: $green-pale; color: $green; }
+}
+
+.year-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  max-width: 420px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.year-tab {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid $border;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-muted;
+  cursor: pointer;
+  transition: all .2s;
+
+  &.active, &:hover {
+    background: $green;
+    color: #fff;
+    border-color: $green;
+  }
+}
+
+// ─── Featured Label ──────────────────────────────────────────────────────────
+.featured-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.featured-badge {
+  background: $green;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: .4px;
+}
+
+.featured-month {
+  font-size: 14px;
+  color: $text-muted;
+  font-weight: 500;
+}
+
+// ─── Featured Card (full-width, 1 column) ────────────────────────────────────
+.newsletter-featured {
+  display: flex;
+  gap: 32px;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  overflow: hidden;
+  margin-bottom: 36px;
+
+  .featured-image {
+    flex: 0 0 260px;
+    min-height: 300px;
+    background: $green-pale;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .featured-info {
+    flex: 1;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .featured-version {
+    font-size: 13px;
+    color: $green;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+  }
+
+  .featured-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: $text;
+  }
+
+  .featured-desc {
+    font-size: 14px;
+    color: $text-muted;
+    line-height: 1.6;
+    margin: 4px 0 8px;
+  }
+
+  .featured-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: $green;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+    transition: background .2s;
+
+    &:hover { background: darken($green, 8%); }
+
+    .download-icon { font-size: 16px; }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    .featured-image { flex: 0 0 200px; min-height: 200px; }
+    .featured-info { padding: 20px; }
+  }
+}
+
+// ─── Section Divider ─────────────────────────────────────────────────────────
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: $text-muted;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+}
+
+// ─── 4-Column Grid ───────────────────────────────────────────────────────────
+.newsletter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px)  { grid-template-columns: 1fr; }
+}
+
+// ─── Grid Card ───────────────────────────────────────────────────────────────
+.newsletter-card {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+
+  .card-image {
+    height: 180px;
+    background: $green-pale;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .card-footer {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid $border;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .version {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .date {
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: $green-pale;
+    color: $green;
+    border: 1px solid $green;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+
+    &:hover {
+      background: $green;
+      color: #fff;
+    }
+
+    .download-icon { font-size: 13px; }
+  }
+}
+
+// ─── Empty State ─────────────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: $text-muted;
+  font-size: 15px;
+}

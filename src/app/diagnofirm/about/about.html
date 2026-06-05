@@ -1,0 +1,196 @@
+<section class="hero-outer-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="hero-content-col">
+                <span class="badge-about">ABOUT DIAGNOFIRM</span>
+                <h2 class="hero-title">Botswana's Most Trusted Medical Laboratory</h2>
+                <p class="hero-para">provides the highest quality medical laboratory services in Botswana to all
+                    healthcare professionals and their patients, using well-trained staff and most advanced technologies
+                    available. With an emphasis on professionalism, accuracy, and attention to detail, we have surpassed
+                    international quality standards and have received many awards for our efforts. With over 25 Branches
+                    covering the entire country, we are the best choice for convenient, quality, and affordable clinical
+                    testing. With a wide range of test, state of the art instrumentation, and technically proven
+                    methodologies, we strive to provide a full comprehensive service in clinical testing.</p>
+                <div class="btn-flex-group">
+                    <a href="#" class="btn-red-fill">Order Test</a>
+                    <a href="#" class="btn-white-outline">Find a Branch</a>
+                </div>
+            </div>
+            <div class="hero-stats-col">
+                <div class="stats-card-grid">
+                    <div class="stat-item"><strong>40+</strong><br>LOCATIONS</div>
+                    <div class="stat-item"><strong>25+</strong><br>YEARS EXP.</div>
+                    <div class="stat-item"><strong>ISO</strong><br>ACCREDITED</div>
+                    <div class="stat-item"><strong>6</strong><br>FULL LABS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ribbon-outer-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="full-width-col">
+                <ul class="feature-horizontal-nav">
+                    <li>International Quality Standards</li>
+                    <li>Advanced Technologies</li>
+                    <li>Nationwide Coverage</li>
+                    <li>Award-Winning Service</li>
+                    <li>Strict Confidentiality</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="experience-outer-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="experience-info-col">
+
+                <h2 class="section-heading">Experience Excellence <br><span class="highlight-text">Reception</span></h2>
+                <span class="sub-label">Who we are</span>
+
+                <p>Diagnofirm’s commitment to total quality service starts with our client’s very first experience.
+                    Essentially the first contact a patient has with the laboratory occurs in this area. Our spacious,
+                    friendly, and aesthetically pleasing premises welcome our clients with warmth while our efficient,
+                    courteous and hospitable staffs see to all of their needs. We emphasize care and understanding in
+                    our interviews, fast response to client enquiries, and absolute confidentiality with client records
+                    and data.</p>
+
+                <p>Our customer care assistants show compassion towards our clients and their families and display
+                    utmost respect for the health professionals that need our assistance. Their professionalism shows in
+                    every aspect of their duties, from answering the phone to attending to patients, to storage and
+                    retrieval of data. At Diagnofirm, attending to our clients quickly and thoroughly is our topmost
+                    priority.</p>
+            </div>
+            <div class="experience-card-col">
+                <div class="red-commitment-card">
+                    <h3>Our Commitment to Quality</h3>
+                    <p>At the reception desk, the patient is asked to present an ID card and medical aid card and
+                        request form. Using the information on the request form, the receptionist accesses the patient’s
+                        laboratory request file and enters the tests that need to be done. Labels are generated and
+                        passed on to the phlebotomy team who will call the patient in and collect appropriate specimens.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div class="main-container">
+    <!-- <div class="inner-main-container"> -->
+    <div class="header">
+        <h2 class="company-main-title">Our Statement & Value</h2>
+        <p class="company-name">Diagnofirm Medical Laboratories!</p>
+        
+    </div>
+
+    <div class="cards-wrapper">
+        <div class="card">
+            <h2 class="card-title">Vision & Mission</h2>
+            <p class="card-content">
+                DML strives to be a regional leader in the field of Pathology, offering total
+                solutions to healthcare organisations and medical health care companies
+                ensuring delivery of high quality, unsurpassed clinical diagnostic service
+                and integrity.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Objectives</h2>
+            <ul class="objectives-list">
+                <li>To provide quality pathology services to our clients at a reasonable cost. To provide pathology
+                    services that are online with international standards.</li>
+                <li>To always remain highly competitive in all the services we provide.</li>
+                <li>To remain dedicated to excellence in patient care by being at the forefront with highly skilled
+                    personnel continued education and technology in the field of medical laboratory medicine.</li>
+                <li>To train the next generation of medical laboratory scientists and technicians by providing the
+                    highest quality of in-house training to students, including appropriate ethical behaviour.</li>
+                <li>To uphold community development by a sound corporate social investment scheme.</li>
+            </ul>
+        </div>
+    </div>
+    <!-- </div> -->
+</div>
+
+
+
+
+
+
+
+
+
+<section class="culture-section">
+    <div class="container">
+        <div class="row">
+            <div class="full-width-col">
+                <!-- <span class="sub-heading">OUR PRINCIPLES</span> -->
+                <h2 class="main-title">Eight Pillars of <span>Our Culture</span></h2>
+                <p class="intro-text">Every decision, every interaction, and every result is shaped by these
+                    foundational values.</p>
+            </div>
+        </div>
+        <div class="row grid-layout">
+            @for (pillar of pillars; track pillar.title) {
+            <div class="pillar-column">
+                <div class="pillar-card">
+                    <div class="icon-box">
+                        <img [src]="pillar.icon" [alt]="pillar.title" class="pillar-img-icon">
+                    </div>
+                    <h3 class="card-title">{{ pillar.title }}</h3>
+                    <p class="card-description">{{ pillar.description }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="mgmt-review-section">
+    <div class="container">
+        <div class="row">
+            <div class="full-width-col">
+                <!-- <span class="top-tagline">ELIMINATING POTENTIAL. SUSPECT OR ACTUAL FAILURE</span> -->
+                <h2 class="main-title">Management <span>Review</span></h2>
+            </div>
+        </div>
+        <div class="row main-layout-row">
+            <div class="left-content-column">
+                <p class="intro-description">Annual Review of the management system is performed once a year...</p>
+                <div class="row inner-card-grid">
+                    @for (item of reviewItems; track item.title) {
+                    <div class="grid-item-col">
+                        <div class="review-box">
+                            <div class="box-header">
+                                <span class="custom-icon"><img [src]="item.icon" class="grid-img-icon"></span>
+                                <span class="box-title">{{ item.title }}</span>
+                            </div>
+                            <p class="box-desc">{{ item.desc }}</p>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+            <div class="right-pillar-column">
+                <div class="green-pillar-card">
+                    <h3 class="pillar-card-header">Review Pillars</h3>
+                    <div class="pillar-stack">
+                        @for (p of pillarsData; track p.title) {
+                        <div class="pillar-list-item">
+                            <span class="p-custom-icon"><img [src]="p.icon" class="pillar-green-icon"></span>
+                            <div class="p-info">
+                                <span class="p-title">{{ p.title }}</span>
+                                <span class="p-sub">{{ p.sub }}</span>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

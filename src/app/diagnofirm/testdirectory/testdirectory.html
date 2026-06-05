@@ -1,0 +1,132 @@
+<div class="lab-tests">
+  <div class="lab-tests__container">
+    <div class="lab-tests__row">
+
+      <!-- SIDEBAR -->
+      <aside class="lab-tests__sidebar">
+
+        <!-- Search by Keyword -->
+        <h3 class="lab-tests__title">Search by keyword</h3>
+        <div class="lab-tests__search-box">
+          <input type="text" placeholder="Search keyword" [(ngModel)]="searchKeyword" (input)="searchByKeyword()" />
+          <span>
+            <img src="../../../assets/images/Search (2).png" alt="search" />
+          </span>
+        </div>
+
+        <!-- Search by Department -->
+        <h3 class="lab-tests__title">Search by department</h3>
+        <p-select [options]="gettestdirectoryindustryist" [(ngModel)]="selectedDepartment" optionLabel="indust_name"
+          optionValue="id" placeholder="All Departments" [showClear]="true" styleClass="lab-tests__dropdown"
+          (onChange)="filterByDepartment()" (onClear)="filterByDepartment()">
+        </p-select>
+
+        <!-- Radio Button Filter -->
+        <h3 class="lab-tests__title">Filter by type</h3>
+        <div class="lab-tests__radio-group spacecls">
+          <label class="lab-tests__radio-label">
+            <input type="radio" name="typeFilter" value="Profile" [(ngModel)]="selectedStatus"
+              (change)="applyFilters()" />
+            Profile
+          </label>
+          <label class="lab-tests__radio-label">
+            <input type="radio" name="typeFilter" value="Test" [(ngModel)]="selectedStatus" (change)="applyFilters()" />
+            Test
+          </label>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="lab-tests__reset-btn" (click)="resetFilter()">All</button>
+
+        <!-- Active filter chips — add just below the reset button -->
+        <div class="lab-tests__active-filters"
+          *ngIf="searchKeyword || selectedLetter || selectedDepartment || selectedStatus">
+          <span class="filter-chip" *ngIf="searchKeyword">
+            🔍 "{{ searchKeyword }}" <button (click)="searchKeyword=''; applyFilters()">✕</button>
+          </span>
+          <span class="filter-chip" *ngIf="selectedLetter">
+            🔤 {{ selectedLetter }} <button (click)="filterByAlphabet(selectedLetter)">✕</button>
+          </span>
+          <span class="filter-chip" *ngIf="selectedDepartment">
+            🏥 Dept filtered <button (click)="selectedDepartment=''; applyFilters()">✕</button>
+          </span>
+          <span class="filter-chip" *ngIf="selectedStatus">
+            🧪 {{ selectedStatus }} <button (click)="selectedStatus=''; applyFilters()">✕</button>
+          </span>
+        </div>
+
+        <!-- Alphabet Grid -->
+        <div class="lab-tests__alphabet-grid">
+          <div *ngFor="let char of alphabets" class="lab-tests__letter-box" [class.active]="char === selectedLetter"
+            (click)="filterByAlphabet(char)">
+            {{ char }}
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="lab-tests__content-wrap">
+
+        <!-- NO DATA -->
+        <div class="lab-tests__no-data" *ngIf="gettestdirectoryist.length === 0">
+          <div class="lab-tests__no-data-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            <h3>No Results Found</h3>
+            <p>No test directory entries match your search.<br>
+              Try a different keyword, department, or letter.</p>
+            <button class="lab-tests__reset-btn" (click)="resetFilter()">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- CARDS -->
+        <div class="lab-tests__content" *ngIf="gettestdirectoryist.length > 0">
+          <div class="lab-tests__card" *ngFor="let directorylist of paginatedList">
+            <h2 class="lab-tests__dept-title">{{ directorylist.testdirectoryname }}</h2>
+            <div class="lab-tests__details">
+              <div>
+                <p>Test Code : {{ directorylist.testdirectoryheadname }}</p>
+              </div>
+              <div [innerHTML]="directorylist?.testdirectorydescription"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pg-bar" *ngIf="gettestdirectoryist.length > 0 && totalPages > 1">
+
+          <button class="pg-btn" [class.pg-disabled]="currentPageIndex === 1" (click)="goToPage(currentPageIndex - 1)"
+            [disabled]="currentPageIndex === 1">&#8592;</button>
+
+          <ng-container *ngFor="let page of pageNumbers">
+            <span *ngIf="page === 1 || page === totalPages ||
+                     (page >= currentPageIndex - 1 && page <= currentPageIndex + 1)" class="pg-btn"
+              [class.pg-active]="page === currentPageIndex" (click)="goToPage(page)">{{ page }}</span>
+            <span *ngIf="(page === currentPageIndex - 2 && page > 1) ||
+                     (page === currentPageIndex + 2 && page < totalPages)" class="pg-ellipsis">&hellip;</span>
+          </ng-container>
+
+          <button class="pg-btn" [class.pg-disabled]="currentPageIndex === totalPages"
+            (click)="goToPage(currentPageIndex + 1)" [disabled]="currentPageIndex === totalPages">&#8594;</button>
+
+        </div>
+
+        <!-- Page info -->
+        <p class="pg-info" *ngIf="gettestdirectoryist.length > 0 && totalPages > 1">
+          Showing {{ (currentPageIndex - 1) * itemsPerPage + 1 }}–{{
+          currentPageIndex * itemsPerPage > gettestdirectoryist.length
+          ? gettestdirectoryist.length
+          : currentPageIndex * itemsPerPage
+          }} of {{ gettestdirectoryist.length }} results
+        </p>
+
+      </main>
+
+    </div>
+  </div>
+</div>

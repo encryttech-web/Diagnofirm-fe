@@ -1,0 +1,126 @@
+<div class="thankyou-page">
+
+  <!-- Green banner -->
+  <div class="thankyou-banner">
+    Thank you. Your order has been received.
+  </div>
+
+  <!-- Order details box -->
+  <div class="order-details-box">
+
+    <div class="detail-row">
+      <span class="detail-label">Order number:</span>
+      <span class="detail-value highlight">
+        {{ ordervalue?.order_id ?? '—' }}
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Date:</span>
+      <span class="detail-value highlight">
+        {{ ordervalue?.created_on | date:'MMMM d, yyyy' }}
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Total:</span>
+      <span class="detail-value">
+        P{{ ordervalue?.check_total | number:'1.2-2' }}
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Payment method:</span>
+      <span class="detail-value highlight">
+        {{ ordervalue?.payment_method }}
+      </span>
+    </div>
+
+  </div>
+
+  <!-- COD note -->
+  <div class="cod-note" *ngIf="paymentMethod === 'Cash on delivery'">
+    Pay with cash upon delivery.
+  </div>
+
+  <!-- Email sent notice -->
+  <div class="email-sent-notice">
+    📧 A confirmation email has been sent to
+    <strong>{{ ordervalue?.check_email }}</strong>
+  </div>
+
+  <!-- Order details table -->
+  <div class="section-title">Order details</div>
+
+  <div class="order-table">
+
+    <div class="table-header">
+      <div>Product</div>
+      <div>Total</div>
+    </div>
+
+    <div class="table-row" *ngFor="let item of orderData">
+      <div>{{ item.productname || item.packagename }} &times; {{ item.check_qty }}</div>
+      <div>
+        P{{ (item.productprice ?? item.packageprice ?? 0) | number:'1.2-2' }}
+      </div>
+    </div>
+
+    <div class="table-row subtotal-row">
+      <div>Subtotal</div>
+      <div>P{{ ordervalue?.prod_total | number:'1.2-2' }}</div>
+    </div>
+
+    <div class="table-row payment-row">
+      <div>Payment method:</div>
+      <div>{{ ordervalue?.payment_method }}</div>
+    </div>
+
+    <div class="table-row total-row">
+      <div>Total:</div>
+      <div>P{{ ordervalue?.check_total | number:'1.2-2' }}</div>
+    </div>
+
+  </div>
+
+  <!-- View email preview button -->
+  <div class="email-template-link">
+    <button
+      type="button"
+      class="view-email-btn"
+      (click)="openEmailPreview()">
+      View Email Template →
+    </button>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EMAIL PREVIEW POPUP — renders the actual HTML email inline
+     ═══════════════════════════════════════════════════════════════ -->
+<div
+  class="email-overlay"
+  *ngIf="showEmailTemplate"
+  (click)="closeEmailPreview()">
+
+  <div
+    class="email-popup"
+    (click)="$event.stopPropagation()">
+
+    <!-- Close button -->
+    <div class="close-btn" (click)="closeEmailPreview()">×</div>
+
+    <!-- Label -->
+    <div class="email-popup-label">
+      📧 Email sent to customer &amp; admin
+    </div>
+
+    <!-- Rendered email HTML in an iframe-like container -->
+    <div class="email-preview-frame">
+      <div [innerHTML]="emailPreviewHtml"></div>
+    </div>
+
+  </div>
+
+</div>

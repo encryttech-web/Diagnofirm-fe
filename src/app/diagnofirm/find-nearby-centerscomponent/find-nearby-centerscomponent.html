@@ -1,0 +1,195 @@
+<!-- find-nearby-centers.component.html -->
+
+<!-- ===== MAIN HEADER ===== -->
+<header class="main-header">
+  <div class="header-inner">
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="page-content" (click)="closeDropdowns()">
+  <div class="content-wrapper">
+
+    <!-- MAP SECTION -->
+    <div class="map-section">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <!-- SVG Map of Southern Africa with pins -->
+          <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" class="africa-map">
+            <!-- Background -->
+            <rect width="600" height="450" fill="#e8e0d5"/>
+
+            <!-- Simplified Southern Africa outline -->
+            <path d="M80,50 L200,30 L340,40 L480,60 L550,130 L560,220 L520,310 L480,380 L420,420 L350,440 L270,440 L200,420 L130,370 L80,290 L50,200 L60,110 Z"
+                  fill="#c8bfb0" stroke="#a89f90" stroke-width="1.5"/>
+
+            <!-- Country labels -->
+            <text x="140" y="160" font-size="13" fill="#666" font-weight="600">NAMIBIA</text>
+            <text x="105" y="145" font-size="10" fill="#888">Windhoek</text>
+            <text x="310" y="130" font-size="13" fill="#666" font-weight="600">BOTSWANA</text>
+            <text x="295" y="175" font-size="10" fill="#888">Gaborone</text>
+            <text x="280" y="270" font-size="13" fill="#666" font-weight="600">SOUTH AFRICA</text>
+            <text x="225" y="310" font-size="10" fill="#888">JOHANNESBURG</text>
+            <text x="395" y="230" font-size="9" fill="#888">ESWATINI</text>
+            <text x="390" y="295" font-size="9" fill="#888">Maputo</text>
+            <text x="365" y="275" font-size="10" fill="#888">LESOTHO</text>
+            <text x="360" y="355" font-size="10" fill="#888">Durban</text>
+            <text x="135" y="400" font-size="10" fill="#888">CAPE TOWN</text>
+
+            <!-- Zoom controls placeholder -->
+            <!-- Map pins -->
+            <g *ngFor="let pin of mapPins" class="map-pin-group">
+              <!-- Pins are positioned by simulated coords; in production use a real map lib -->
+            </g>
+
+            <!-- Static demo pins matching the screenshot -->
+            <!-- Windhoek -->
+            <g transform="translate(120, 130)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+            <!-- Gaborone -->
+            <g transform="translate(310, 168)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+            <!-- Johannesburg -->
+            <g transform="translate(288, 252)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+            <!-- Maputo area -->
+            <g transform="translate(420, 230)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+            <!-- Durban -->
+            <g transform="translate(390, 330)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+            <!-- Cape Town -->
+            <g transform="translate(165, 400)">
+              <path d="M0,-18 C-7,-18 -12,-12 -12,-6 C-12,4 0,18 0,18 C0,18 12,4 12,-6 C12,-12 7,-18 0,-18 Z"
+                    fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+              <circle cx="0" cy="-6" r="4" fill="white"/>
+            </g>
+          </svg>
+
+          <!-- Map Zoom Controls -->
+          <div class="map-zoom">
+            <button class="zoom-btn">+</button>
+            <button class="zoom-btn">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <aside class="search-panel" (click)="$event.stopPropagation()">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Search Dealers
+      </h2>
+
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()" novalidate>
+
+        <!-- Country Field -->
+        <div class="form-group" [class.has-error]="countryError">
+          <label class="field-label">Country</label>
+          <div class="custom-select" [class.open]="isCountryDropdownOpen" [class.error]="countryError">
+            <div class="select-trigger" (click)="toggleCountryDropdown()">
+              <span [class.placeholder]="!selectedCountry">
+                {{ selectedCountry ? selectedCountry.name : '— Select A Country —' }}
+              </span>
+              <svg class="chevron-icon" viewBox="0 0 10 6" [class.rotated]="isCountryDropdownOpen">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="dropdown-menu" *ngIf="isCountryDropdownOpen">
+              <div class="dropdown-item selected-item" (click)="$event.stopPropagation()">
+                — Select A Country —
+              </div>
+              <div class="dropdown-item"
+                   *ngFor="let country of countries"
+                   (click)="selectCountry(country)"
+                   [class.active]="selectedCountry?.code === country.code">
+                {{ country.name }}
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="countryError">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+              <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 11a1 1 0 110-2 1 1 0 010 2zm.75-3.75a.75.75 0 01-1.5 0v-3a.75.75 0 011.5 0v3z"/>
+            </svg>
+            Please select a country.
+          </div>
+        </div>
+
+        <!-- Province / State Field -->
+        <div class="form-group" [class.has-error]="provinceError">
+          <label class="field-label">Province / State</label>
+          <div class="custom-select"
+               [class.open]="isProvinceDropdownOpen"
+               [class.disabled]="!selectedCountry"
+               [class.error]="provinceError">
+            <div class="select-trigger" (click)="toggleProvinceDropdown()">
+              <span [class.placeholder]="!selectedProvince">
+                {{ selectedProvince ? selectedProvince.name : '— Select A Location —' }}
+              </span>
+              <svg class="chevron-icon" viewBox="0 0 10 6" [class.rotated]="isProvinceDropdownOpen">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="dropdown-menu" *ngIf="isProvinceDropdownOpen">
+              <div class="dropdown-item selected-item">
+                — Select A Location —
+              </div>
+              <div class="dropdown-item"
+                   *ngFor="let province of filteredProvinces"
+                   (click)="selectProvince(province)"
+                   [class.active]="selectedProvince?.code === province.code">
+                {{ province.name }}
+              </div>
+            </div>
+          </div>
+          <div class="error-msg" *ngIf="provinceError">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+              <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 11a1 1 0 110-2 1 1 0 010 2zm.75-3.75a.75.75 0 01-1.5 0v-3a.75.75 0 011.5 0v3z"/>
+            </svg>
+            Please select a province / state.
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <button type="submit" class="search-submit-btn">SEARCH</button>
+
+      </form>
+
+      <!-- Search Results -->
+      <div class="results-section" *ngIf="hasSearched">
+        <div class="results-empty" *ngIf="searchResults.length === 0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+          <p>No centers found for the selected location.</p>
+        </div>
+        <div class="result-card" *ngFor="let dealer of searchResults">
+          <div class="dealer-icon">🏥</div>
+          <div class="dealer-info">
+            <h4>{{ dealer.name }}</h4>
+            <p class="dealer-address">{{ dealer.address }}</p>
+            <p class="dealer-phone">📞 {{ dealer.phone }}</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>

@@ -1,0 +1,294 @@
+.andrology-wrapper {
+  // padding: 60px 70px;
+  background-color: #f9f9f9;
+  padding: 60px 70px;
+}
+
+/* ================= BANNER ================= */
+.andrology-banner {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 30px;
+  border-radius: 12px;
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+  align-items: center;
+  box-shadow: 0 12px 10px rgb(0 0 0 / 34%), 0 -2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.andrology-banner__icon-box {
+  border: 2px solid #28c76f;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.andrology-banner__icon-box img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.andrology-banner__content {
+  flex: 1;
+}
+
+.andrology-banner__content h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.andrology-banner__content p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ================= TEST COUNT ================= */
+.andrology-test-count {
+  font-weight: bold;
+  color: #444;
+  margin: 20px 0;
+}
+
+/* ================= TEST GRID ================= */
+.andrology-test-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+/* ================= CARD ================= */
+.andrology-test-card {
+  background: #fff;
+  padding: 26px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 37%), 0 -2px 10px rgb(0 0 0 / 18%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.andrology-test-card__header {
+  flex-grow: 1;
+}
+
+.andrology-test-card__title {
+  // font-weight: 700;
+  margin-bottom: 12px;
+  color: #000;
+  font-size: 20px !important;
+}
+
+.andrology-test-card__price {
+  color: #28c76f !important;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.andrology-test-card__btns {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.andrology-btn--red {
+  background: #d93f2d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: center;
+  width: 75%;
+}
+
+.andrology-btn--green-outline {
+  background: transparent;
+  color: #28c76f;
+  border: 1.5px solid #28c76f;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.andrology-btn--green-outline:hover {
+  background: #28c76f;
+  color: white;
+}
+
+/* ================= PAGINATION ================= */
+.pg-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 50px;
+  flex-wrap: wrap;
+}
+
+.pg-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  color: #444;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+
+  &:hover:not(.pg-disabled):not(.pg-active) {
+    border-color: #28c76f;
+    color: #28c76f;
+    background: #f0fff6;
+  }
+
+  &.pg-active {
+    background: #28c76f;
+    border-color: #28c76f;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(40, 199, 111, 0.35);
+  }
+
+  &.pg-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.pg-ellipsis {
+  color: #aaa;
+  font-size: 1.1rem;
+  padding: 0 4px;
+  line-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ================= INFO SECTION ================= */
+.andrology-info-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 37%), 0 -2px 10px rgb(0 0 0 / 18%);
+}
+
+.andrology-info-section .info-block {
+  margin-bottom: 28px;
+}
+
+.andrology-info-section .info-block h3 {
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.andrology-info-section .info-sub {
+  color: #28c76f;
+  margin-bottom: 10px;
+}
+
+.andrology-info-section ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.andrology-info-section ul li {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.andrology-info-section p {
+  color: #555;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.andrology-info-section .info-note {
+  margin-top: 10px;
+  color: #666;
+}
+
+/* ================= FAQ SECTION ================= */
+.faq-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 37%), 0 -2px 10px rgb(0 0 0 / 18%);
+  margin-bottom: 40px;
+  margin-top: 40px;
+}
+
+.faq-title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  color: #1a1a1a;
+}
+
+.faq-outer {
+  // max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.faq-item-header {
+  padding: 24px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+
+  &:hover {
+    background-color: #f9f9f9;
+  }
+}
+
+.faq-item-question {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #2d3748;
+}
+
+.faq-item-icon {
+  flex-shrink: 0;
+  color: #718096;
+  margin-left: 12px;
+}
+
+.faq-item-answer {
+  padding: 0 10px 20px 10px;
+  color: #4a5568;
+  line-height: 1.8;
+  font-size: 0.97rem;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

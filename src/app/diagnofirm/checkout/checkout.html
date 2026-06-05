@@ -1,0 +1,309 @@
+<p-toast position="top-right"></p-toast>
+<ng-container *ngIf="currentPage === 'checkout'">
+<form #checkoutForm="ngForm" (ngSubmit)="placeorder(checkoutForm)" novalidate>
+
+  <!-- <div class="breadcrumb">Home &gt; Checkout</div> -->
+
+  <p class="mandatory-note">
+    <span class="req">*</span> Marked fields are mandatory
+  </p>
+
+  <div class="checkout-wrapper">
+
+    <!-- LEFT -->
+    <div class="billing">
+
+      <div class="section-title">Billing details</div>
+
+      <!-- First / Last name -->
+      <div class="form-row">
+
+        <!-- First Name -->
+        <div class="form-group half">
+          <label>First name <span class="req">*</span></label>
+          <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="billing.firstName"
+            #firstName="ngModel"
+            required
+            pattern="^[A-Za-z ]+$"
+            (ngModelChange)="saveBillingToStorage()">
+          <small class="error-msg"
+            *ngIf="firstName.invalid && (firstName.touched || checkoutForm.submitted)">
+            <span *ngIf="firstName.errors?.['required']">First name is required</span>
+            <span *ngIf="firstName.errors?.['pattern']">Alphabets only</span>
+          </small>
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group half">
+          <label>Last name <span class="req">*</span></label>
+          <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="billing.lastName"
+            #lastName="ngModel"
+            required
+            pattern="^[A-Za-z ]+$"
+            (ngModelChange)="saveBillingToStorage()">
+          <small class="error-msg"
+            *ngIf="lastName.invalid && (lastName.touched || checkoutForm.submitted)">
+            <span *ngIf="lastName.errors?.['required']">Last name is required</span>
+            <span *ngIf="lastName.errors?.['pattern']">Alphabets only</span>
+          </small>
+        </div>
+
+      </div>
+
+      <!-- Company (optional) -->
+      <div class="form-group">
+        <label class="company">Company name (optional)</label>
+        <input
+          type="text"
+          [(ngModel)]="billing.companyName"
+          name="companyName"
+          (ngModelChange)="saveBillingToStorage()">
+      </div>
+
+      <!-- Country — display only, validated via hidden input -->
+      <div class="form-group">
+        <label>Country / Region <span class="req">*</span></label>
+
+        <input
+          type="hidden"
+          name="country"
+          [(ngModel)]="billing.country"
+          #country="ngModel"
+          required>
+
+        <!-- Red border on the display box when country missing + submitted -->
+        <div class="country-value"
+          [class.country-invalid]="country.invalid && checkoutForm.submitted">
+          {{ billing.country || '—' }}
+        </div>
+
+        <small class="error-msg"
+          *ngIf="country.invalid && checkoutForm.submitted">
+          Country is required
+        </small>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>Street address <span class="req">*</span></label>
+        <input
+          type="text"
+          name="address1"
+          placeholder="House number and street name"
+          style="margin-bottom:10px;"
+          [(ngModel)]="billing.address1"
+          #address1="ngModel"
+          required
+          (ngModelChange)="saveBillingToStorage()">
+        <small class="error-msg"
+          *ngIf="address1.invalid && (address1.touched || checkoutForm.submitted)">
+          Address is required
+        </small>
+        <input
+          type="text"
+          placeholder="Apartment, suite, unit, etc. (optional)"
+          [(ngModel)]="billing.address2"
+          name="address2"
+          (ngModelChange)="saveBillingToStorage()">
+      </div>
+
+      <!-- City -->
+      <div class="form-group">
+        <label>Town / City <span class="req">*</span></label>
+        <input
+          type="text"
+          name="city"
+          [(ngModel)]="billing.city"
+          #city="ngModel"
+          required
+          pattern="^[A-Za-z ]+$"
+          (ngModelChange)="saveBillingToStorage()">
+        <small class="error-msg"
+          *ngIf="city.invalid && (city.touched || checkoutForm.submitted)">
+          <span *ngIf="city.errors?.['required']">City is required</span>
+          <span *ngIf="city.errors?.['pattern']">Alphabets only</span>
+        </small>
+      </div>
+
+      <!-- State -->
+      <div class="form-group">
+        <label>State <span class="req">*</span></label>
+        <input
+          type="text"
+          name="state"
+          [(ngModel)]="billing.state"
+          #state="ngModel"
+          required
+          pattern="^[A-Za-z ]+$"
+          (ngModelChange)="saveBillingToStorage()">
+        <small class="error-msg"
+          *ngIf="state.invalid && (state.touched || checkoutForm.submitted)">
+          <span *ngIf="state.errors?.['required']">State is required</span>
+          <span *ngIf="state.errors?.['pattern']">Alphabets only</span>
+        </small>
+      </div>
+
+      <!-- ZIP -->
+      <div class="form-group">
+        <label>Postcode / ZIP <span class="req">*</span></label>
+        <input
+          type="text"
+          name="zip"
+          [(ngModel)]="billing.zip"
+          #zip="ngModel"
+          required
+          pattern="^[0-9]+$"
+          (ngModelChange)="saveBillingToStorage()">
+        <small class="error-msg"
+          *ngIf="zip.invalid && (zip.touched || checkoutForm.submitted)">
+          <span *ngIf="zip.errors?.['required']">Pincode is required</span>
+          <span *ngIf="zip.errors?.['pattern']">Numbers only</span>
+        </small>
+      </div>
+
+      <!-- Mobile -->
+      <div class="form-group">
+        <label>Cell (with Country code) <span class="req">*</span></label>
+        <div class="phone-wrapper">
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="billing.phone"
+            #phone="ngModel"
+            required
+            pattern="^[0-9]{7,15}$"
+            maxlength="15"
+            (ngModelChange)="saveBillingToStorage()">
+        </div>
+        <small class="error-msg"
+          *ngIf="phone.invalid && (phone.touched || checkoutForm.submitted)">
+          <span *ngIf="phone.errors?.['required']">Mobile number is required</span>
+          <span *ngIf="phone.errors?.['pattern']">Enter valid mobile number (7–15 digits)</span>
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email address <span class="req">*</span></label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="billing.email"
+          #email="ngModel"
+          required
+          pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+          (ngModelChange)="saveBillingToStorage()">
+        <small class="error-msg"
+          *ngIf="email.invalid && (email.touched || checkoutForm.submitted)">
+          <span *ngIf="email.errors?.['required']">Email is required</span>
+          <span *ngIf="email.errors?.['pattern']">Enter valid email</span>
+        </small>
+      </div>
+
+      <!-- Additional info -->
+      <div class="section-title">Additional information</div>
+      <div class="form-group">
+        <label class="order-notes">Order notes (optional)</label>
+        <input
+          type="text"
+          class="order-msg"
+          [(ngModel)]="billing.orderNotes"
+          name="orderNotes"
+          (ngModelChange)="saveBillingToStorage()">
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="order-summary">
+
+      <div class="order-title">Your order</div>
+
+      <div class="order-item" *ngFor="let item of cartItems">
+        <span class="order-item-name">
+          {{ item.cart_desc }}&nbsp;<span>&times; {{ item.cart_qty }}</span>
+        </span>
+        <span class="order-value">P{{ item.prod_total | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="order-row">
+        <span class="order-label">Subtotal</span>
+        <span class="order-value sub-total">P{{ subtotal | number:'1.2-2' }}</span>
+      </div>
+      <div class="order-row">
+        <span class="order-label">Total</span>
+        <span class="order-value total">P{{ subtotal | number:'1.2-2' }}</span>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-method"
+        [class.no-selection]="paymentMethod.invalid && checkoutForm.submitted">
+
+        <div class="payment-option">
+          <input
+            type="radio"
+            name="paymentMethod"
+            id="cod"
+            value="cod"
+            [(ngModel)]="billing.paymentMethod"
+            #paymentMethod="ngModel"
+            required
+            (ngModelChange)="saveBillingToStorage()">
+          <label for="cod">Cash on delivery</label>
+        </div>
+
+        <div class="payment-desc"
+          [class.visible]="billing.paymentMethod === 'cod'">
+          Pay with cash upon delivery.
+        </div>
+
+        <div class="payment-option">
+          <input
+            type="radio"
+            name="paymentMethod"
+            id="dpo"
+            value="dpo"
+            [(ngModel)]="billing.paymentMethod"
+            required
+            (ngModelChange)="saveBillingToStorage()">
+          <label for="dpo">DPO pay</label>
+        </div>
+
+        <div class="payment-desc"
+          [class.visible]="billing.paymentMethod === 'dpo'">
+          Pay securely via DPO Pay.
+        </div>
+
+        <small class="payment-error"
+          *ngIf="paymentMethod.invalid && checkoutForm.submitted">
+          Please select a payment method
+        </small>
+
+      </div>
+
+      <p class="privacy-note">
+        Your personal data will be used to process your order, support your experience
+        throughout this website, and for other purposes described in our privacy policy.
+      </p>
+
+      <button
+        type="submit"
+        class="place-order-btn"
+        [disabled]="isPlacingOrder">
+        {{ isPlacingOrder ? 'Placing order…' : 'Place order' }}
+      </button>
+
+    </div>
+  </div>
+</form>
+</ng-container>
+
+<ng-container *ngIf="currentPage === 'thankyou'">
+  <app-thankyou [orderData]="orderResult"></app-thankyou>
+</ng-container>

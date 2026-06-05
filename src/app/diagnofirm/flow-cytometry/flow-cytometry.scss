@@ -1,0 +1,194 @@
+
+
+
+.nursing-phlebotomy-section {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: var(--text-dark);
+    //   min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 0rem 2rem;
+    }
+
+
+.nursing-phlebotomy-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      width: 100%;
+      background: #fff;
+      border-radius: var(--radius-xl);
+    //   padding: 4rem;
+    //   box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+    }
+
+    /* ── Left content ── */
+    .content { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .eyebrow {
+        font-family: 'Lato' ,sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+    //   text-transform: uppercase;
+    //   letter-spacing: 0.1em;
+    // letter-spacing: 0.5px;
+      color: #00a651;
+      margin: 0 !important;
+    padding: 0 !important;
+    // margin-top: -4px;
+    }
+
+    .section-title {
+      font-family: 'Lato' ,sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ed1c24;
+      line-height: 1.1;
+    //   margin: 0 !important;
+    padding: 0 !important;
+    margin-bottom: -7px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: #00a651;
+      border-radius: 2px;
+    }
+
+    .body-text {
+      font-size: 16px !important;
+      line-height: 1.5;
+      color: black;
+      font-weight: 400;
+      font-family: 'Lato' ,sans-serif;
+      margin: 0;
+    }
+
+    /* ── Bullet grid ── */
+    .bullets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.625rem 1.5rem;
+      margin-top: 0.5rem;
+      font-family: 'Lato' ,sans-serif;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      color: black;
+      padding: 10px 12px;
+    //   padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      background: #e6f5ef;
+      transition: background 0.2s;
+      font-family: 'Lato' ,sans-serif;
+    }
+
+    .bullet-item:hover { background: #c8eadd; }
+
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1a9e6e;
+      flex-shrink: 0;
+    }
+
+    /* ── Right image ── */
+    .image-wrap {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 0 !important;
+      position: relative;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 20px;
+    }
+
+    /* Placeholder shown when no real image is present */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: linear-gradient(145deg, #e6f5ef 0%, #c5e8d9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 20px;
+    }
+
+    .img-placeholder svg {
+      width: 52px;
+      height: 52px;
+      opacity: 0.45;
+    }
+
+    .img-placeholder span { opacity: 0.5; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .section {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2.5rem 1.75rem;
+      }
+      .section-title { font-size: 32px; }
+      .image-wrap { aspect-ratio: 16 / 9; }
+    }
+
+    @media (max-width: 480px) {
+      .bullets-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 26px; }
+    }
+
+    .testing-facilities-outer {
+      display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 3rem;
+    }
+
+    .testing-facilities-inner {
+      max-width: 1100px;
+      gap: 20px;
+    }
+
+    .testing-facilities-content h3 {
+      font-size: 20px !important;
+      font-family: 'Lato' ,sans-serif;
+    }
+
+    .testing-facilities-content-name {
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+
+    .testing-facilities-para {
+      font-size: 16px !important;
+      line-height: 1.5;
+      color: black;
+      // font-weight: 400;
+      font-family: 'Lato' ,sans-serif;
+    }
+    .testing-facilities-grid .bullet-item {
+        margin-bottom: 10px;
+    } 

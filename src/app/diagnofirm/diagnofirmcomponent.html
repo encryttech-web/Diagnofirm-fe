@@ -1,0 +1,564 @@
+<!-- ═══════════════════════════════════════════════
+     HOME PAGE
+     Hidden when: package list / detail / testing
+     facilities views are active
+════════════════════════════════════════════════ -->
+<div *ngIf="!subcatprodview && !showPackageList && !showPackageDetail">
+
+  <!-- BANNER -->
+  <!-- BANNER CAROUSEL -->
+  <section class="home-banner-outer">
+    <div class="carousel">
+
+      <div class="carousel-slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+        <img [src]="slide.image" [alt]="slide.title" class="carousel-img" />
+        <div class="overlay">
+          <h1>{{ slide.title }}</h1>
+          <h1 class="brand">{{ slide.subtitle }}</h1>
+          <h1 class="subtitle">{{ slide.caption }}</h1>
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <button class="carousel-btn carousel-btn--prev" (click)="prevSlide()">&#8249;</button>
+      <button class="carousel-btn carousel-btn--next" (click)="nextSlide()">&#8250;</button>
+
+      <!-- Dots -->
+      <div class="carousel-dots">
+        <span *ngFor="let slide of slides; let i = index" class="carousel-dot" [class.active]="i === currentSlide"
+          (click)="goToSlide(i)">
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <!-- <section class="home-services-outer">
+    <div class="container">
+      <div class="row">
+        <h2>
+          What services <span class="highlight">Diagnofirm offers?</span>
+        </h2>
+        <p class="subtitle">
+          Medical Laboratory testing in the following specialities:
+        </p>
+        <div class="card-wrapper">
+          <div class="card" *ngFor="let service of services">
+            <div class="icon">
+              <img [src]="service.image" alt="{{ service.title }}">
+            </div>
+            <div class="title">{{ service.title }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+
+  <!-- SERVICES SECTION -->
+  <section class="home-services-outer">
+    <div class="container">
+      <div class="row">
+
+        <h2>
+          What services <span class="highlight">Diagnofirm offers?</span>
+        </h2>
+
+        <p class="subtitle">
+          Medical Laboratory testing in the following specialities:
+        </p>
+
+        <div class="services-carousel">
+
+          <div class="services-track">
+
+            <div class="card" *ngFor="let service of services">
+
+              <div class="icon">
+                <img [src]="service.image" [alt]="service.title">
+              </div>
+
+              <div class="title">
+                {{ service.title }}
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- EXCELLENCE SECTION -->
+  <section class="excellence-section">
+    <div class="excellence-container">
+
+      <div class="left-content">
+        <h2 class="section-title">
+          35 Years of <span class="highlight">Excellence</span>
+        </h2>
+        <p class="description">
+          Diagnofirm Medical Laboratories delivers high-quality medical laboratory
+          services to healthcare professionals and patients across Botswana. Backed by
+          highly trained personnel and cutting-edge diagnostic technologies, we are
+          committed to accuracy, professionalism, and attention to detail. Our
+          laboratories meet and exceed international quality standards, earning
+          multiple awards for excellence in pathology services. With an extensive
+          national footprint of over 70 branches and depots, Diagnofirm is the trusted
+          choice for convenient, reliable, and affordable clinical testing nationwide.
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-number">44M +</span>
+            <span class="stat-label">Test Taken</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10M +</span>
+            <span class="stat-label">People Served</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">7500 +</span>
+            <span class="stat-label">Customer Touch Points</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-image">
+        <img src="../../../assets/images/Rectangle 60.png" alt="Laboratory Image" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE SECTION -->
+  <section class="why-section">
+    <div class="why-container">
+
+      <div class="row left-panel">
+        <div class="left-content">
+          <h2 class="section-title">Why Choose Diagnofirm</h2>
+          <p class="subtitle">Diagnofirm has been present for over 35 years in the market.</p>
+          <div class="green-line"></div>
+          <ul class="feature-list">
+            <li>
+              <span class="dot">●</span>
+              <span><strong>Accredited Excellence</strong> – Botswana's first accredited private medical
+                laboratory.</span>
+            </li>
+            <li>
+              <span class="dot">●</span>
+              <span><strong>Nationwide Access</strong> – A broad network of branches and depots across the
+                country.</span>
+            </li>
+            <li>
+              <span class="dot">●</span>
+              <span><strong>Quality Without Compromise</strong> – Advanced diagnostic technology, certified
+                professionals, and rapid turnaround times.</span>
+            </li>
+            <li>
+              <span class="dot">●</span>
+              <span><strong>Patient-Centred Care</strong> – Compassionate, confidential, and respectful service.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="medal-card">
+          <img src="../../assets/images/Rectangle 33.png" alt="Medal" class="medal-img" />
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="right-grid">
+          <div class="grid-item">
+            <div class="grid-icon-area">
+              <img src="../../assets/images/115-lab 1 (3).png" alt="Advanced Labs" />
+            </div>
+            <div class="grid-text-area">
+              <p>70+ Advanced Labs</p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-icon-area">
+              <img src="../../assets/images/115-lab 1 (3).png" alt="Trusted Doctors" />
+            </div>
+            <div class="grid-text-area">
+              <p>Trusted by Leading Doctors & Hospitals</p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-icon-area">
+              <img src="../../assets/images/over-2000 1.png" alt="Scientific Officers" />
+            </div>
+            <div class="grid-text-area">
+              <p>Over 100+ Scientific Officers</p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-icon-area">
+              <img src="../../assets/images/prof-testing 1.png" alt="Proficiency Testing" />
+            </div>
+            <div class="grid-text-area">
+              <p>Proficiency Testing for Accurate Reports</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- APART SECTION -->
+  <section class="home-apart-section">
+    <div class="home-apart-section__container">
+
+      <h2 class="home-apart-section__title">
+        What Sets <span>Diagnofirm</span> Apart!
+      </h2>
+
+      <div class="home-apart-section__row">
+
+        <div class="home-apart-section__col home-apart-section__col--left">
+
+          <div class="home-apart-section__card firstbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>1990: Founded in Gaborone</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>Built by Batswana, for Batswana. Diagnofirm started as one of Botswana’s first fully citizen owned
+                medical laboratories.</p>
+            </div>
+          </div>
+
+          <div class="home-apart-section__card secondbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>2004: First Online Results Portal</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>We launched Botswana’s first doctor and client online portal, giving faster and easier access to lab
+                results.</p>
+            </div>
+          </div>
+
+          <div class="home-apart-section__card thirdbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>2009: Graphical Reporting</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>We made lab results easier to understand through clear graphical reporting for better interpretation
+                and patient communication.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="home-apart-section__center">
+          <div class="home-apart-section__circle">
+            <div class="home-apart-section__center-image">
+              <img src="../../assets/images/Ellipse 7@3x copy.png" alt="Doctor">
+            </div>
+          </div>
+        </div>
+
+        <div class="home-apart-section__col home-apart-section__col--right">
+          <div class="home-apart-section__card fourthbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>2010s: Nationwide Growth</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>From one location to Botswana’s largest private medical laboratory network, with over 70 depots and six
+                branches nationwide.</p>
+            </div>
+          </div>
+
+          <div class="home-apart-section__card fifthbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>2023: AI in LIS</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>First in Botswana to integrate AI into Laboratory Information Systems, improving validation, quality
+                checks, and reporting support.</p>
+            </div>
+
+          </div>
+          <div class="home-apart-section__card lastbox">
+
+            <div class="home-apart-section__content">
+              <img src="../../assets/images/monitor 1.png" alt="">
+              <h3>2026: Smart Health Reports</h3>
+            </div>
+            <div class="home-apart-description">
+              <p>We introduced smart reports that help clients understand their results with greater ease and
+                confidence.</p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH PACKAGES SECTION -->
+  <section class="health-packages-wrapper">
+    <div class="container">
+
+      <div class="header">
+        <h2>DML Health <span>Packages</span></h2>
+        <div class="filters">
+          <button *ngFor="let f of filters" (click)="setFilter(f)" [class.active]="selectedFilter === f">
+            {{ f }}
+          </button>
+          <button class="view-more" (click)="goToPackageList()">View More</button>
+        </div>
+      </div>
+
+      <p class="sub-text">
+        <!-- Choose from our wide range of TruHealth Package and Health Checkups -->
+        Choose from our wide range of DML Health Package and Health Checkups
+      </p>
+
+      <!-- <div class="card-container">
+        <div class="card" *ngFor="let item of packages" (click)="onpackageSelect(item)">
+          <img [src]="'data:image/png;base64,' + item.packageimage" alt="package">
+          <div class="card-body">
+            <h3>{{ item.packagehead }}</h3>
+            <button class="cart-btn" (click)="addPackageToCart($event, item)">Add to Cart</button>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="card-container">
+        <div class="card" *ngFor="let item of packages" (click)="onpackageSelect(item)">
+          <img [src]="'data:image/png;base64,' + item.packageimage" alt="package">
+          <div class="card-body">
+            <h3>{{ item.packagename }}</h3>
+            <button class="cart-btn" (click)="addPackageToCart($event, item)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state when filter returns no results -->
+      <div class="no-packages" *ngIf="!packages?.length">
+        <svg width="48" height="48" fill="none" stroke="#ccc" stroke-width="1.5" viewBox="0 0 24 24">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </svg>
+        <p>No {{ selectedFilter === 'All' ? '' : selectedFilter }} packages found.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ORGAN SECTION -->
+  <section class="organ-section">
+    <div class="container">
+      <div class="organ-section__header">
+        <h2 class="organ-section__title">
+          Test By <span class="organ-section__title--highlight">Organs</span>
+        </h2>
+      </div>
+      <div class="organ-section__carousel-wrapper">
+        <button class="organ-section__nav-btn" (click)="scrollOrgans('left')">&#8249;</button>
+        <div class="organ-section__carousel" #organCarousel>
+          <div class="organ-section__item" *ngFor="let organ of organList" (click)="onOrganSelect(organ)">
+            <div class="organ-section__image-wrapper">
+              <img [src]="'data:image/png;base64,' +organ.subcategoryimage" [alt]="organ.subcategoryimagename"
+                class="organ-section__image" />
+            </div>
+            <p class="organ-section__name">{{ organ.subcategoryname }}</p>
+          </div>
+        </div>
+        <button class="organ-section__nav-btn" (click)="scrollOrgans('right')">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  
+  
+
+
+  <!-- CONDITION SECTION -->
+  <section class="condition-section">
+    <div class="container">
+      <div class="condition-section__header-row">
+        <h2 class="condition-section__title">
+          Test By
+          <span class="condition-section__title--highlight">Conditions</span>
+        </h2>
+        <a class="condition-section__view-all" routerLink="/diagnofirm/healthcondition">View All</a>
+      </div>
+      <div class="condition-section__grid">
+        <button class="condition-section__pill" *ngFor="let healthcond of healthconditionlist"
+          (click)="onConditionSelect(healthcond)">
+          {{ healthcond.subcategoryname }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAG APP SECTION -->
+  <section class="diag">
+    <div class="container">
+      <div class="row">
+        <div class="left">
+          <div class="img-box">
+            <img src="../../../assets/images/Rectangle 65 (9).png" alt="app">
+          </div>
+        </div>
+        <div class="right">
+          <h3 class="title">
+            Diagnofirm Mobile App - Take control of your health with the
+            <span>Diagnofirm Mobile App.</span>
+          </h3>
+          <ul class="list">
+            <li>Book house-call appointments</li>
+            <li>Access test results anytime</li>
+            <li>Track health trends</li>
+            <li>Explore health packages and wellness tips</li>
+          </ul>
+          <button class="btn">Download App</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS SECTION -->
+  <section class="awards-section">
+    <div class="container">
+      <div class="row">
+        <div class="awards__header">
+          <h2 class="awards__title">
+            Awards and <span class="awards__title--highlight">Recognitions</span>
+          </h2>
+        </div>
+        <div class="awards__carousel-wrapper">
+          <button class="awards__nav-btn" (click)="scrollAwards('left')">&#8249;</button>
+          <div class="awards__carousel" #awardsCarousel>
+            <div class="awards__item" *ngFor="let award of awardList">
+              <img [src]="award.image" [alt]="award.title" class="awards__image" />
+            </div>
+          </div>
+          <button class="awards__nav-btn" (click)="scrollAwards('right')">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <!-- <section class="process-section">
+    <div class="container">
+      <div class="row">
+        <div class="process__header">
+          <h2 class="process__title">
+            Our <span class="process__title--highlight">Process</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+    <div class="process__green-band">
+      <div class="container">
+        <div class="row">
+          <div class="process__steps">
+            <ng-container *ngFor="let step of processList; let i = index; let last = last">
+              <div class="process__step">
+                <div class="process__circle">{{ i + 1 }}</div>
+                <p class="process__label">{{ step.label }}</p>
+              </div>
+              <div class="process__divider" *ngIf="!last"></div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <div class="faq-outer">
+      <div class="faq-row">
+        <div class="faq-column">
+          <div class="faq-item" *ngFor="let item of faqs" (click)="toggle(item)">
+            <div class="faq-item-header">
+              <span class="faq-item-question">{{ item.faqquestion }}</span>
+              <svg *ngIf="!item.open" class="faq-item-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+              <svg *ngIf="item.open" class="faq-item-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </div>
+            <div class="faq-item-answer" *ngIf="item.open" [innerHTML]="item.faqanswer">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- HOME PAGE END -->
+
+<!-- ═══════════════════════════════════════════════
+     PACKAGE LIST PAGE
+     Full page: mega panel + package grid
+     Triggered by: "View More" button
+════════════════════════════════════════════════ -->
+<div *ngIf="showPackageList">
+  <app-package [packageId]="0"></app-package>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PACKAGE DETAIL PAGE
+     Single package detail view
+     Triggered by: clicking a card on home screen
+════════════════════════════════════════════════ -->
+<div *ngIf="showPackageDetail">
+  <!-- <div class="container mt-3 mb-3">
+    <button class="btn btn-success" (click)="goHome()">← Back to Home</button>
+  </div> -->
+  <app-package [packageId]="selectedPackageId"></app-package>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTING FACILITIES PAGE
+     Triggered by: organ or condition click
+════════════════════════════════════════════════ -->
+<div *ngIf="subcatprodview">
+  <!-- <app-testingfacilities
+    [categoryId]="selectedCategoryId"
+    [subcategoryId]="selectedSubcategoryId" [type]="selectedtype">
+  </app-testingfacilities> -->
+  <app-productlist [categoryId]="selectedCategoryId" [subcategoryId]="selectedSubcategoryId" [type]="selectedtype">
+  </app-productlist>
+</div>

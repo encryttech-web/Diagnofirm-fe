@@ -1,0 +1,112 @@
+.top-menu {
+  background: #00a651;
+  padding: 20px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.package-popup {
+
+  width: 92%;
+
+  background: #f5f5f5;
+
+  margin: 20px auto;
+
+  border-radius: 10px;
+
+  padding: 40px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+}
+
+.popup-wrapper {
+
+  display: flex;
+
+  gap: 50px;
+
+}
+
+.popup-image img {
+
+  width: 350px;
+
+  height: 320px;
+
+  object-fit: cover;
+
+  border-radius: 6px;
+
+}
+
+.popup-content {
+
+  flex: 1;
+
+}
+
+.popup-content h2 {
+
+  font-size: 42px;
+
+  font-weight: 700;
+
+  margin-bottom: 25px;
+
+}
+
+.popup-lists ul {
+
+  columns: 2;
+
+  padding-left: 0;
+
+}
+
+.popup-lists li {
+
+  list-style: none;
+
+  margin-bottom: 18px;
+
+  font-size: 26px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+.popup-lists li:hover {
+
+  color: #00a651;
+
+}
+
+.view-all-btn {
+
+  margin-top: 30px;
+
+  background: #00a651;
+
+  color: white;
+
+  border: none;
+
+  padding: 14px 40px;
+
+  font-size: 22px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+}

@@ -1,0 +1,48 @@
+<!-- Package Detail View (triggered from topbar search) -->
+<div *ngIf="packageDetailView">
+  <app-package-detail
+    [packageData]="selectedPackage"
+    (backClicked)="backToHealthCondition()">
+  </app-package-detail>
+</div>
+
+<!-- Category Screen -->
+<div class="page-wrapper" *ngIf="!subcatprodview && !packageDetailView">
+
+  <div class="grid-container">
+
+    <div class="card"
+         *ngFor="let subcategory of subcategories"
+         (click)="gotoProductView(subcategory)">
+
+      <div class="icon-box">
+        <img
+          [src]="'data:image/png;base64,' + subcategory.subcategoryimage"
+          alt="icon"
+        />
+      </div>
+
+      <div class="card-content">
+        <h3 class="card-title">
+          {{ subcategory.subcategoryname }}
+        </h3>
+
+        <p class="card-tests">
+          <span class="tests-label">Tests</span>:
+          {{ subcategory.productcount }}
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Product View Screen -->
+<div class="page-wrapper" *ngIf="subcatprodview && !packageDetailView">
+
+  <app-productlist [categoryId]="selectedCategoryId"
+    [subcategoryId]="selectedSubcategoryId"></app-productlist>
+
+</div>

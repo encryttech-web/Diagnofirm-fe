@@ -1,0 +1,175 @@
+<!-- ── 3-column layout ───────────────────────────────── -->
+<section class="package-section">
+  <div class="pkg-inner">
+
+    <!-- ══ LEFT SIDEBAR ══════════════════════════════════ -->
+    <aside class="sidebar-left">
+      <nav class="sidebar-left__nav">
+        <ul>
+          <li *ngFor="let tab of sidebarTabs; let i = index" [class.active]="activeTab === i"
+            (click)="scrollTo(tab.anchor); activeTab = i">
+            {{ tab.label }}
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-left__promo">
+        <img [src]="packageData?.packageimage
+                     ? 'data:image/jpeg;base64,' + packageData?.packageimage
+                     : 'assets/images/Rectangle 214 (16).jpg'" [alt]="packageData?.packagename"
+          class="pkg-main__desc-img" />
+      </div>
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══════════════════════════════════ -->
+    <main class="pkg-main">
+
+      <!-- Header card -->
+      <article class="pkg-main__header-card" id="overview">
+        <h2 class="pkg-main__title">{{ packageData?.packagehead }}</h2>
+        <div class="pkg-main__badges">
+          <div class="pkg-main__badge-pill">
+            <img src="assets/images/Group 150.png" alt="Sample" />
+            <p>Sample Type <b>{{ packageData?.packagesampletype || 'Blood' }}</b></p>
+          </div>
+          <div class="pkg-main__badge-pill">
+            <img src="assets/images/Group 153 (1).png" alt="Gender" />
+            <p>Recommended for <b>{{ packageData?.packagegender || 'Male, Female' }}</b></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Description card -->
+      <article class="pkg-main__desc-card" id="description">
+        <div class="pkg-main__desc-img-row">
+          <div class="pkg-main__desc-text-wrap">
+
+            <div [innerHTML]="packageData?.packagename" class="pkg-main__desc-title"></div>
+
+            <div [innerHTML]="packageData?.packagedesc" class="pkg-main__desc-tagline" [class.expanded]="isReadMore"></div>
+
+
+            <!-- <h3 class="pkg-main__desc-title">{{ packageData?.packagename }}</h3>
+            <p class="pkg-main__desc-tagline" [class.expanded]="isReadMore">
+              {{ packageData?.packagedesc }}
+            </p> -->
+            <button class="pkg-main__read-more-btn" (click)="toggleReadMore()">
+              {{ isReadMore ? 'Read Less ▲' : 'Read More ▼' }}
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Parameters / What's included -->
+      <section class="pkg-main__params" id="included">
+        <header class="pkg-main__params-header">
+          <div>
+            <h3>Test parameter</h3>
+            <p>What's included</p>
+          </div>
+        </header>
+
+        <!-- ── CARD FORMAT ─────────────────────────────── -->
+        <!-- <ng-container *ngIf="parsedParams?.format === 'card'">
+          <div class="param-cards-grid">
+            <div class="param-card" *ngFor="let card of parsedParams.cards">
+              <div class="param-card__header">
+                <i [class]="card.icon" aria-hidden="true"></i>
+                <span class="param-card__title">{{ card.title }}</span>
+              </div>
+              <ul class="param-card__subtests">
+                <li *ngFor="let sub of card.subTests">{{ sub }}</li>
+              </ul>
+            </div>
+          </div>
+        </ng-container> -->
+
+        <!-- ── CARD FORMAT (accordion) ────────────────────── -->
+        <ng-container *ngIf="parsedParams?.format === 'card'">
+          <div class="param-cards-grid">
+            <div class="param-card" *ngFor="let card of parsedParams.cards" [class.open]="card.isOpen"
+              (click)="toggleCard(card); $event.stopPropagation()">
+
+              <div class="param-card__trigger">
+                <div class="param-card__trigger-left">
+                  <i [class]="card.icon" aria-hidden="true"></i>
+                  <span class="param-card__title">{{ card.title }}</span>
+                </div>
+                <i class="pi pi-chevron-down param-card__chevron" aria-hidden="true"></i>
+              </div>
+
+              <div class="param-card__body" *ngIf="card.isOpen">
+                <ul>
+                  <li *ngFor="let sub of card.subTests">
+                    <i class="pi pi-check" aria-hidden="true"></i>
+                    {{ sub }}
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- ── LIST FORMAT ─────────────────────────────── -->
+        <ng-container *ngIf="parsedParams?.format === 'list'">
+          <div class="param-list-grid">
+            <div class="param-list-item" *ngFor="let item of parsedParams.list">
+              <i class="pi pi-check" aria-hidden="true"></i>
+              <span>{{ item }}</span>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- ── FALLBACK: raw HTML (legacy) ────────────── -->
+        <div class="param-test-item" *ngIf="!parsedParams">
+          <div [innerHTML]="packageData?.packagetestparam"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="pkg-main__faq" id="faqs">
+        <h4 class="pkg-main__faq-title">Frequently Asked Questions</h4>
+        <div class="pkg-main__faq-accordion">
+          <div class="pkg-main__faq-node" *ngFor="let faq of faqs; let i = index">
+            <header class="pkg-main__faq-trigger" (click)="toggle(faq)">
+              <span>{{ faq.faqquestion }}</span>
+              <span class="faq-icon">{{ faq.open ? '−' : '+' }}</span>
+            </header>
+            <div class="faq-item-answer" *ngIf="faq.open" [innerHTML]="faq.faqanswer">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fun facts -->
+      <div class="pkg-main__funfacts">
+        <h4>Fun facts (science-based)</h4>
+        <div class="param-test-item">
+          <div [innerHTML]="packageData?.packagefacts"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ══ RIGHT SIDEBAR ═════════════════════════════════ -->
+    <aside class="sidebar-right">
+      <!-- Price + Cart -->
+      <div class="sidebar-right__checkout">
+        <p class="sidebar-right__pkg-label">{{ packageData?.packagename }}</p>
+        <h3 class="sidebar-right__price">P.{{ packageData?.packageprice }}</h3>
+        <button class="sidebar-right__cart-btn" (click)="onAddToCart()">Add to Cart</button>
+      </div>
+
+      <!-- Home visit -->
+      <div class="sidebar-right__home-visit">
+        <div class="sidebar-right__home-visit-header">Book a Home Visit Now</div>
+        <div class="sidebar-right__home-visit-body">
+          <p>Book any blood test or health checkup and get tested at the comfort of your home</p>
+          <button class="sidebar-right__callback-btn">Get Instant Call Back</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>

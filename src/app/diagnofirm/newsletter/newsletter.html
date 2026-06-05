@@ -1,0 +1,115 @@
+<!-- ─── BREADCRUMB ────────────────────────────────────────────────────────── -->
+<!-- <div class="breadcrumb">
+  <span>Home</span>
+  <span class="sep">›</span>
+  <span>Archives</span>
+</div> -->
+
+<div class="archives-wrapper">
+
+  <!-- TITLE + YEAR TABS -->
+  <div class="archives-header">
+    <h2 class="archives-title">Archives</h2>
+
+    <div class="year-tabs-wrapper">
+      <button class="year-nav" (click)="scrollYears('left')">&#8249;</button>
+
+      <div class="year-tabs" #yearTabsRef>
+        <button
+          class="year-tab"
+          *ngFor="let year of years"
+          [class.active]="selectedYear === year"
+          (click)="selectYear(year)">
+          {{ year }}
+        </button>
+      </div>
+
+      <button class="year-nav" (click)="scrollYears('right')">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- FEATURED CARD (current month or fallback to latest month) -->
+  <ng-container *ngIf="featuredNewsletter">
+
+    <div class="featured-label">
+      <span class="featured-badge">
+        {{ isFallback ? '📅 Latest Issue' : '🗓️ This Month' }}
+      </span>
+      <span class="featured-month">{{ featuredNewsletter.letter_date | date:'MMMM yyyy' }}</span>
+    </div>
+
+    <div class="newsletter-featured">
+
+      <!-- COVER IMAGE -->
+      <div class="featured-image">
+        <img
+          *ngIf="featuredNewsletter.letter_image"
+          [src]="'data:image/jpeg;base64,' + featuredNewsletter.letter_image"
+          [alt]="featuredNewsletter.letter_imgname || 'Newsletter'" />
+        <img
+          *ngIf="!featuredNewsletter.letter_image"
+          src="assets/images/no-image.png"
+          alt="No Image" />
+      </div>
+
+      <!-- FEATURED INFO -->
+      <div class="featured-info">
+        <div class="featured-version">Version {{ featuredNewsletter.version_no }}</div>
+        <div class="featured-date">{{ featuredNewsletter.letter_date | date:'MMMM yyyy' }}</div>
+        <p class="featured-desc" *ngIf="featuredNewsletter.letter_desc">
+          {{ featuredNewsletter.letter_desc }}
+        </p>
+        <button class="featured-download-btn" (click)="download(featuredNewsletter)">
+          Download Issue
+          <span class="download-icon">&#x2B07;</span>
+        </button>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <!-- DIVIDER -->
+  <div class="section-divider" *ngIf="gridNewsletters.length > 0">
+    <span>Previous Issues</span>
+  </div>
+
+  <!-- NEWSLETTER GRID (remaining — 4 columns) -->
+  <div class="newsletter-grid" *ngIf="gridNewsletters.length > 0">
+    <div
+      class="newsletter-card"
+      *ngFor="let item of gridNewsletters">
+
+      <!-- COVER IMAGE -->
+      <div class="card-image">
+        <img
+          *ngIf="item.letter_image"
+          [src]="'data:image/jpeg;base64,' + item.letter_image"
+          [alt]="item.letter_imgname || 'Newsletter'" />
+        <img
+          *ngIf="!item.letter_image"
+          src="assets/images/no-image.png"
+          alt="No Image" />
+      </div>
+
+      <!-- CARD FOOTER -->
+      <div class="card-footer">
+        <div class="card-meta">
+          <span class="version">Version {{ item.version_no }}</span>
+          <span class="date">{{ item.letter_date | date:'MMM yyyy' }}</span>
+        </div>
+
+        <button class="download-btn" (click)="download(item)">
+          Download
+          <span class="download-icon">&#x2B07;</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" *ngIf="!featuredNewsletter && gridNewsletters.length === 0">
+    <p>No newsletters available for {{ selectedYear }}.</p>
+  </div>
+
+</div>

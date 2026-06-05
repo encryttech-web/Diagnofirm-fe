@@ -1,0 +1,394 @@
+<p-toast position="top-right"></p-toast>
+
+<!-- ═══════════════════════════════
+     HERO SECTION
+═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">
+      <span class="line"></span>
+      CUSTOMER STORIES
+      <span class="line"></span>
+    </p>
+    <h1 class="hero-title">
+      What our clients<br>
+      <span class="hero-title-accent">are saying</span>
+    </h1>
+    <p class="hero-sub">
+      Real experiences from real people who trusted us to deliver
+      something extraordinary.
+    </p>
+    <button class="hero-cta" (click)="scrollToForm()">
+      Write a Testimonial &nbsp;→
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     STATS BAR
+═══════════════════════════════ -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-value">{{ totalCount }}</span>
+      <span class="stat-label">Happy Clients</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value">{{ avgRating | number:'1.1-1' }}</span>
+      <span class="stat-label">Avg Rating</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value">{{ recommendPercent }}%</span>
+      <span class="stat-label">Recommend Us</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     REVIEWS LIST SECTION
+═══════════════════════════════ -->
+<section class="reviews-section">
+  <div class="reviews-inner">
+
+    <!-- Header row -->
+    <div class="reviews-header">
+      <h2 class="reviews-title">
+        All reviews
+        <span class="reviews-count">({{ filteredList.length }})</span>
+      </h2>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button
+          class="filter-tab"
+          [class.active]="activeFilter === 'all'"
+          (click)="setFilter('all')"
+        >All</button>
+        <button
+          class="filter-tab"
+          [class.active]="activeFilter === '5'"
+          (click)="setFilter('5')"
+        >5 stars</button>
+        <button
+          class="filter-tab"
+          [class.active]="activeFilter === '4'"
+          (click)="setFilter('4')"
+        >4 stars</button>
+        <button
+          class="filter-tab"
+          [class.active]="activeFilter === '3'"
+          (click)="setFilter('3')"
+        >3 stars</button>
+      </div>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div class="skeleton-grid" *ngIf="feedbackLoading">
+      <div class="skeleton-card" *ngFor="let i of [1,2,3]">
+        <div class="sk-quote"></div>
+        <div class="sk-line long"></div>
+        <div class="sk-line medium"></div>
+        <div class="sk-line short"></div>
+        <div class="sk-footer">
+          <div class="sk-avatar"></div>
+          <div class="sk-info">
+            <div class="sk-line short"></div>
+            <div class="sk-line xshort"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state"
+         *ngIf="!feedbackLoading && filteredList.length === 0">
+      <svg width="56" height="56" fill="none" stroke="#ccc"
+           stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+      <p>No reviews found for this filter.</p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="cards-grid"
+         *ngIf="!feedbackLoading && filteredList.length > 0">
+      <div
+        class="review-card"
+        *ngFor="let item of paginatedList; let i = index"
+        [class.featured]="i === 0 && activeFilter === 'all' && currentPageIndex === 1"
+      >
+        <!-- Featured badge -->
+        <span class="featured-badge"
+              *ngIf="i === 0 && activeFilter === 'all' && currentPageIndex === 1">
+          FEATURED
+        </span>
+
+        <!-- Quote icon -->
+        <div class="quote-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5
+                     2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987
+                     4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311
+                     1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5
+                     3.5c-1.073 0-2.099-.49-2.748-1.179zm10
+                     0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637
+                     6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247
+                     5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226
+                     1.648 3.226 3.489a3.5 3.5 0 01-3.5
+                     3.5c-1.073 0-2.099-.49-2.748-1.179z"/>
+          </svg>
+        </div>
+
+        <!-- Message -->
+        <p class="review-message">{{ item.feedbackdesc }}</p>
+
+        <!-- Stars -->
+        <div class="review-stars">
+          <span
+            class="star"
+            *ngFor="let s of [1,2,3,4,5]"
+            [class.filled]="s <= +item.starrating"
+          >★</span>
+        </div>
+
+        <!-- Author -->
+        <div class="review-author">
+          <div class="author-avatar">{{ getInitials(item.username) }}</div>
+          <div class="author-info">
+            <span class="author-name">{{ item.username }}</span>
+            <span class="author-role" *ngIf="item.user_role">
+              {{ item.userrole }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         PAGINATION
+    ═══════════════════════════════ -->
+    <div class="pg-bar" *ngIf="!feedbackLoading && filteredList.length > 0 && totalPages > 1">
+
+      <!-- PREV -->
+      <button
+        class="pg-btn"
+        [class.pg-disabled]="currentPageIndex === 1"
+        (click)="goToPage(currentPageIndex - 1)"
+        [disabled]="currentPageIndex === 1">
+        &#8592;
+      </button>
+
+      <!-- PAGE NUMBERS -->
+      <ng-container *ngFor="let page of pageNumbers">
+
+        <span
+          *ngIf="page === 1 || page === totalPages ||
+                 (page >= currentPageIndex - 1 && page <= currentPageIndex + 1)"
+          class="pg-btn"
+          [class.pg-active]="page === currentPageIndex"
+          (click)="goToPage(page)">
+          {{ page }}
+        </span>
+
+        <span
+          *ngIf="(page === currentPageIndex - 2 && page > 1) ||
+                 (page === currentPageIndex + 2 && page < totalPages)"
+          class="pg-ellipsis">
+          &hellip;
+        </span>
+
+      </ng-container>
+
+      <!-- NEXT -->
+      <button
+        class="pg-btn"
+        [class.pg-disabled]="currentPageIndex === totalPages"
+        (click)="goToPage(currentPageIndex + 1)"
+        [disabled]="currentPageIndex === totalPages">
+        &#8594;
+      </button>
+
+    </div>
+
+    <!-- Page info -->
+    <p class="pg-info"
+       *ngIf="!feedbackLoading && totalPages > 1">
+      Showing {{ (currentPageIndex - 1) * itemsPerPage + 1 }}–{{ 
+        currentPageIndex * itemsPerPage > filteredList.length 
+          ? filteredList.length 
+          : currentPageIndex * itemsPerPage 
+      }} of {{ filteredList.length }} reviews
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     FORM SECTION
+     Shown only after clicking
+     "Write a Testimonial"
+═══════════════════════════════ -->
+<section class="form-section" id="testimonial-form" *ngIf="showForm">
+  <div class="form-card">
+
+    <div class="form-header">
+      <button class="close-btn" (click)="cancelForm()" aria-label="Close form">
+        <svg width="18" height="18" fill="none" stroke="currentColor"
+             stroke-width="2.5" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <h2 class="form-title">Share Your Experience</h2>
+      <p class="form-subtitle">Your feedback helps us grow and serve you better.</p>
+    </div>
+
+    <div class="form-body">
+
+      <!-- Row 1: Full Name + Email -->
+      <div class="form-row two-col">
+
+        <div class="form-group"
+             [class.has-error]="submitted && !user_name">
+          <label class="form-label">
+            Full Name <span class="req">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="text"
+            placeholder="Hariharan S"
+            [(ngModel)]="user_name"
+            name="user_name"
+            maxlength="100"
+          />
+          <span class="error-msg" *ngIf="submitted && !user_name">
+            Full name is required.
+          </span>
+        </div>
+
+        <div class="form-group"
+             [class.has-error]="submitted && !isValidEmail(user_email)">
+          <label class="form-label">
+            Email Address <span class="req">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="email"
+            placeholder="example@gmail.com"
+            [(ngModel)]="user_email"
+            name="user_email"
+            maxlength="150"
+          />
+          <span class="error-msg" *ngIf="submitted && !user_email">
+            Email is required.
+          </span>
+          <span class="error-msg"
+                *ngIf="submitted && user_email && !isValidEmail(user_email)">
+            Enter a valid email.
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Role / Company -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Role / Company</label>
+          <input
+            class="form-input"
+            type="text"
+            placeholder="Product Designer @ xxxx company"
+            [(ngModel)]="user_role"
+            name="user_role"
+            maxlength="150"
+          />
+        </div>
+      </div>
+
+      <!-- Row 3: Star Rating -->
+      <div class="form-row">
+        <div class="form-group"
+             [class.has-error]="submitted && +start_rating === 0">
+          <label class="form-label">
+            Your Ratings <span class="req">*</span>
+          </label>
+          <div class="star-group">
+            <button
+              type="button"
+              class="star-btn"
+              *ngFor="let s of [1,2,3,4,5]"
+              [class.filled]="s <= (hoverRating || +start_rating)"
+              (mouseenter)="hoverRating = s"
+              (mouseleave)="hoverRating = 0"
+              (click)="start_rating = s.toString()"
+              [attr.aria-label]="s + ' star'"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18
+                         6.88L12 17.77l-6.18 3.25L7 14.14 2
+                         9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </button>
+            <span class="rating-text" *ngIf="+start_rating > 0">
+              {{ ratingLabels[+start_rating - 1] }}
+            </span>
+          </div>
+          <span class="error-msg"
+                *ngIf="submitted && +start_rating === 0">
+            Please select a rating.
+          </span>
+        </div>
+      </div>
+
+      <!-- Row 4: Message -->
+      <div class="form-row">
+        <div class="form-group"
+             [class.has-error]="submitted && !fedbck_desc">
+          <label class="form-label">
+            Your Message <span class="req">*</span>
+          </label>
+          <textarea
+            class="form-textarea"
+            placeholder="Tell us about your experience — what made it outstanding?"
+            [(ngModel)]="fedbck_desc"
+            name="fedbck_desc"
+            rows="5"
+            maxlength="1000"
+          ></textarea>
+          <div class="char-count">{{ fedbck_desc.length }}/1000</div>
+          <span class="error-msg" *ngIf="submitted && !fedbck_desc">
+            Message is required.
+          </span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button class="cancel-btn" type="button" (click)="cancelForm()">
+          Cancel
+        </button>
+        <button
+          class="submit-btn"
+          type="button"
+          [disabled]="formLoading"
+          (click)="feedbackadd()"
+        >
+          <span *ngIf="!formLoading">Submit Testimonial</span>
+          <span *ngIf="formLoading" class="loading-inner">
+            <svg class="spinner" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24
+                       16.24l2.83 2.83M2 12h4M18 12h4M4.93
+                       19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            Submitting...
+          </span>
+        </button>
+      </div>
+
+    </div><!-- /form-body -->
+  </div><!-- /form-card -->
+</section>

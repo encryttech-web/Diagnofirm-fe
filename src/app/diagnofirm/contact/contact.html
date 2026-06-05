@@ -1,0 +1,224 @@
+<!-- ─── Breadcrumb ─────────────────────────────────────────────────────────── -->
+<div class="breadcrumb">Home &gt; Contact Us</div>
+
+<p-toast></p-toast>
+
+<div class="page">
+
+  <!-- ─── CONTACT CARDS (derived from head office — is_active === '1') ──── -->
+  <!-- ─── CONTACT CARDS — replace the three *ngIf="headOffice" cards ─── -->
+
+  <!-- Main Laboratory card -->
+  <!-- ─── CONTACT CARDS ─────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="headOffice.length > 0">
+    <div class="contact-card">
+      <div class="card-icon icon-phone">📞</div>
+      <div class="card-body">
+        <div class="card-title">Main Laboratory</div>
+        <div class="card-green">
+          {{ headOffice[0].cont_phno }}
+          <br *ngIf="headOffice[0].cont_altphno">
+          {{ headOffice[0].cont_altphno }}
+        </div>
+        <div class="card-sub">{{ headOffice[0].cont_city }} Head Office</div>
+      </div>
+    </div>
+
+    <!-- House Calls card -->
+    <div class="contact-card">
+      <div class="card-icon icon-house">🏠</div>
+      <div class="card-body">
+        <div class="card-title">House Calls</div>
+        <div class="card-green">{{ headOffice[0].cont_altphno || headOffice[0].cont_phno }}</div>
+        <div class="card-sub">Call or WhatsApp for home visits</div>
+      </div>
+    </div>
+
+    <!-- Email Us card -->
+    <div class="contact-card">
+      <div class="card-icon icon-mail">✉️</div>
+      <div class="card-body">
+        <div class="card-title">Email Us</div>
+        <div class="card-green">
+          <a [href]="'mailto:' + headOffice[0].cont_email" class="email-link">
+            {{ headOffice[0].cont_email }}
+          </a>
+        </div>
+        <div class="card-sub">For enquiries &amp; house call requests</div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ─── HEAD OFFICE BANNER — remove *ngIf, keep only *ngFor ─── -->
+  <div class="head-office" *ngFor="let office of headOffice; trackBy: trackById">
+    <div class="badge">★ HEAD OFFICE</div>
+    <div class="office-name">{{ office.cont_name }}</div>
+    <div class="office-address">📍 {{ getFullAddress(office) }}</div>
+
+    <div class="office-phones">
+      <div class="phone-pair" *ngFor="let phone of getPrimaryPhones(office)">
+        📞 {{ phone }}
+      </div>
+    </div>
+
+    <div class="hours-row" *ngIf="hasHours(office)">
+      <div class="hours-box" *ngIf="office.cont_wrkhrs1">
+        <div class="hours-day">MON – FRI</div>
+        <div class="hours-time">{{ office.cont_wrkhrs1 }}</div>
+      </div>
+      <div class="hours-box" *ngIf="office.cont_wrkhrs2">
+        <div class="hours-day">SATURDAY</div>
+        <div class="hours-time">{{ office.cont_wrkhrs2 }}</div>
+      </div>
+      <div class="hours-box" *ngIf="office.cont_wrkhrs3">
+        <div class="hours-day">SUNDAY</div>
+        <div class="hours-time">{{ office.cont_wrkhrs3 }}</div>
+      </div>
+    </div>
+
+    <button class="directions-btn" (click)="openHeadOfficeDirections()" [disabled]="!office.cont_dircts">
+      🗺️ Get Directions
+    </button>
+  </div>
+
+  <!-- ─── LOCATIONS HEADER ─────────────────────────────────────────────────── -->
+  <div class="locations-top">
+    <div>
+      <div class="loc-subtitle">OUR LOCATIONS</div>
+      <div class="loc-title">Branches &amp; Depots Across Botswana</div>
+    </div>
+    <div class="loc-count">{{ totalLocations }}+ locations nationwide</div>
+  </div>
+
+  <div class="horizantal-line"></div>
+
+  <!-- ─── SEARCH + FILTER ──────────────────────────────────────────────────── -->
+  <div class="filter-row">
+
+    <!--
+      Search input — client-side filtering across:
+      cont_name, cont_address, cont_city, cont_state, cont_country
+    -->
+    <div class="loc-search">
+      🔍
+      <input type="text" [ngModel]="searchQuery" (ngModelChange)="onSearchChange($event)"
+        placeholder="Search by location name..." autocomplete="off" />
+      <button class="clear-btn" *ngIf="searchQuery.length > 0" (click)="clearSearch()" title="Clear search">
+        ✕
+      </button>
+    </div>
+
+    <!-- Tab filters: All Locations | Laboratory | Depot -->
+    <div class="filter-btns">
+      <button class="filter-btn" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">
+        All Locations
+      </button>
+      <button class="filter-btn" [class.active]="activeFilter === 'laboratory'" (click)="setFilter('laboratory')">
+        Laboratory
+      </button>
+      <button class="filter-btn" [class.active]="activeFilter === 'depot'" (click)="setFilter('depot')">
+        Depot
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ─── LOCATIONS GRID (is_active === '0') ──────────────────────────────── -->
+  <div class="locations-grid" id="locGrid">
+
+    <!-- Loading skeletons -->
+    <ng-container *ngIf="isLoading">
+      <div class="loc-card skeleton" *ngFor="let i of [1,2,3,4,5,6]">
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line long"></div>
+        <div class="skeleton-line medium"></div>
+      </div>
+    </ng-container>
+
+    <!-- Dynamic location cards — is_active === '0', filtered + searched -->
+    <ng-container *ngIf="!isLoading">
+
+      <div class="loc-card" *ngFor="let contact of filteredContacts; trackBy: trackById">
+
+        <!-- Badge: Laboratory / Depot -->
+        <div class="loc-badge" [ngClass]="getBadgeClass(contact)">
+          {{ getBadgeLabel(contact) }}
+        </div>
+
+        <!-- Name -->
+        <div class="loc-name">{{ contact.cont_name }}</div>
+
+        <!-- Address: combines cont_address, cont_city, cont_state, cont_country -->
+        <div class="loc-address"
+          *ngIf="contact.cont_address || contact.cont_city || contact.cont_state || contact.cont_country">
+          <span class="pin">📍</span>{{ getFullAddress(contact) }}
+        </div>
+
+        <!-- Phone numbers -->
+        <div class="loc-phone" *ngFor="let phone of getPrimaryPhones(contact)">
+          📞 {{ phone }}
+        </div>
+
+        <!-- Working hours -->
+        <div class="loc-hours" *ngIf="hasHours(contact)">
+          <span *ngIf="contact.cont_wrkhrs1">
+            <b>Mon-Fri:</b> {{ contact.cont_wrkhrs1 }}
+          </span>
+          <span *ngIf="contact.cont_wrkhrs2">
+            &nbsp;|&nbsp;<b>Sat:</b> {{ contact.cont_wrkhrs2 }}
+          </span>
+          <span *ngIf="contact.cont_wrkhrs3">
+            &nbsp;|&nbsp;<b>Sun:</b> {{ contact.cont_wrkhrs3 }}
+          </span>
+        </div>
+
+        <!-- Directions button -->
+        <button class="loc-dir-btn" (click)="openDirections(contact)" [disabled]="!contact.cont_dircts"
+          [title]="contact.cont_dircts ? 'Open directions' : 'No directions available'">
+          🗺️ Get Directions
+        </button>
+
+      </div>
+
+      <!-- Empty state -->
+      <!-- <div class="empty-state" *ngIf="filteredContacts.length === 0">
+        <div class="empty-icon">📍</div>
+        <div class="empty-title">No locations found</div>
+        <div class="empty-sub">
+          <span *ngIf="searchQuery">
+            No results for "<strong>{{ searchQuery }}</strong>". Try a different name or clear the search.
+          </span>
+          <span *ngIf="!searchQuery">
+            No locations available for this filter.
+          </span>
+        </div>
+        <button class="filter-btn active" *ngIf="searchQuery" (click)="clearSearch()">
+          Clear Search
+        </button>
+      </div> -->
+
+    </ng-container>
+
+  </div><!-- /locations-grid -->
+
+</div><!-- /page -->
+
+
+<div class="empty-outer-state">
+  <div class="empty-state" *ngIf="filteredContacts.length === 0">
+    <div class="empty-icon">📍</div>
+    <div class="empty-title">No locations found</div>
+    <div class="empty-sub">
+      <span *ngIf="searchQuery">
+        No results for "<strong>{{ searchQuery }}</strong>". Try a different name or clear the search.
+      </span>
+      <span *ngIf="!searchQuery">
+        No locations available for this filter.
+      </span>
+    </div>
+    <button class="filter-btn active" *ngIf="searchQuery" (click)="clearSearch()">
+      Clear Search
+    </button>
+  </div>
+</div>
