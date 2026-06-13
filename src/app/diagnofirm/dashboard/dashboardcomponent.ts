@@ -12,10 +12,8 @@ import { NotificationService } from '../services/notification.service';
   styleUrl: './dashboardcomponent.scss',
   providers: [
     ConfirmationService,
-    MessageService,
     CustomerService,
     ProductService,
-    NotificationService,
     FilterService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

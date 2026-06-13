@@ -26,10 +26,8 @@ const PROD_VIEW_STATE_KEY = 'diagnofirm_prod_view_state';
   styleUrl: './productlist.scss',
   providers: [
     ConfirmationService,
-    MessageService,
     CustomerService,
     ProductService,
-    NotificationService,
     FilterService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

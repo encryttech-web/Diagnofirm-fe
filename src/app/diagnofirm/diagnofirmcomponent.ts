@@ -85,10 +85,8 @@ const PKG_VIEW_STATE_KEY = 'diagnofirm_pkg_view_state';
 
   providers: [
     ConfirmationService,
-    MessageService,
     CustomerService,
     ProductService,
-    NotificationService,
     FilterService
   ],
 
